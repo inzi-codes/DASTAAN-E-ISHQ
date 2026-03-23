@@ -1,0 +1,243 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #0a050f, #03010a);
+      font-family: 'Noto Nastaliq Urdu', 'Playfair Display', serif;
+      color: #f7efdf;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* animated stars */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      background-color: #fff7e8;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle 4s infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0; transform: scale(0.5);}
+      100% { opacity: 0.9; transform: scale(1);}
+    }
+
+    /* main container */
+    .book-universe {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem 5rem;
+    }
+
+    /* floating golden orbs */
+    .floating-orb {
+      position: fixed;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(227,165,109,0.1), transparent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatOrb 18s infinite alternate;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.2;}
+      100% { transform: translate(40px, 60px) scale(1.3); opacity: 0.5;}
+    }
+
+    /* header */
+    .cosmic-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      position: relative;
+      animation: divineGlow 4s infinite ease-in-out;
+    }
+    @keyframes divineGlow {
+      0% { text-shadow: 0 0 10px #e3a56d; }
+      50% { text-shadow: 0 0 35px #f3bc7c, 0 0 10px #ffcf9a; }
+      100% { text-shadow: 0 0 10px #e3a56d; }
+    }
+    .cosmic-header h1 {
+      font-size: 5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f9e0a0, #e3a56d, #c27e4a, #f7c98e);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%;}
+      50% { background-position: 100% 50%;}
+      100% { background-position: 0% 50%;}
+    }
+    .subtitle {
+      font-size: 1.7rem;
+      border-top: 2px solid #e3a56d;
+      border-bottom: 2px solid #e3a56d;
+      display: inline-block;
+      padding: 0.6rem 2rem;
+      backdrop-filter: blur(8px);
+      margin-top: 1rem;
+    }
+    .name-glow {
+      font-size: 1.9rem;
+      margin-top: 1rem;
+      letter-spacing: 2px;
+    }
+    .name-glow i {
+      color: #ffb76e;
+      margin: 0 12px;
+    }
+
+    /* chapter carousel supreme */
+    .chapter-carousel {
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(20px);
+      border-radius: 80px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      border: 1px solid rgba(227,165,109,0.6);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    }
+    .chapter-badge {
+      background: linear-gradient(145deg, #2e1d30, #1e1122);
+      border: none;
+      font-family: 'Noto Nastaliq Urdu';
+      font-size: 0.9rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #ffefcf;
+      font-weight: 500;
+      box-shadow: 0 2px 6px black;
+    }
+    .chapter-badge i {
+      margin-left: 6px;
+    }
+    .chapter-badge:hover, .chapter-badge.active-chapter {
+      background: linear-gradient(135deg, #e3a56d, #b96f3a);
+      color: #1c0b1a;
+      transform: scale(1.02);
+      box-shadow: 0 0 15px #e3a56d;
+    }
+
+    /* main book spread */
+    .book-spread {
+      background: rgba(15, 7, 20, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 64px;
+      padding: 2rem 2.5rem;
+      border: 1px solid rgba(227,165,109,0.6);
+      transition: all 0.5s cubic-bezier(0.2,0.9,0.4,1.2);
+      box-shadow: 0 30px 50px -20px black;
+    }
+    .chapter-symbol {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #e3a56d;
+      margin-bottom: 0.5rem;
+    }
+    .chapter-heading {
+      font-size: 2.8rem;
+      text-align: center;
+      font-weight: 700;
+      background: linear-gradient(120deg, #ffe3b3, #e8bc89);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1.8rem;
+    }
+    .page-text {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      text-align: justify;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding: 0 1rem;
+      font-weight: 400;
+    }
+    .page-text p {
+      margin-bottom: 1.2rem;
+    }
+    .couplet-gold {
+      background: linear-gradient(90deg, #2e1f2a, #1f1120);
+      border-radius: 48px;
+      padding: 1.5rem;
+      margin: 1.8rem 0;
+      text-align: center;
+      font-size: 1.3rem;
+      font-family: monospace;
+      border-right: 6px solid #e3a56d;
+      color: #ffdfb3;
+    }
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      border-top: 1px solid #7a5a3e;
+      padding-top: 1.2rem;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid #e3a56d;
+      padding: 0.5rem 1.6rem;
+      border-radius: 40px;
+      color: #e3a56d;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nav-btn:hover {
+      background: #e3a56d;
+      color: #1f0a1c;
+      transform: scale(1.02);
+    }
+    /* page turn animation */
+    .page-turn {
+      animation: pageFlip 0.5s ease-out;
+    }
+    @keyframes pageFlip {
+      0% { opacity: 0; transform: rotateY(10deg) scale(0.98);}
+      100% { opacity: 1; transform: rotateY(0deg) scale(1);}
+    }
+
+    /* immersive extras */
+    .audio-mystic {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 40px;
+      padding: 6px 12px;
+      font-size: 12px;
+      z-index: 99;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+    @media (max-width: 800px) {
+      .book-universe { padding: 1rem; }
+      .cosmic-header h1 { font-size: 2.8rem; }
+      .chapter-heading { font-size: 1.9rem; }
+      .page-text { font-size: 1rem; }
+    }
